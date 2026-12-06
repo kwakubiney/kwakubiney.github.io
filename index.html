@@ -1,29 +1,53 @@
 ---
-layout: page
-title: Home
+layout: minimal
+title: Kwaku Biney
 ---
 
-{% assign work_posts = site.posts | where: "section", "work" | sort: "date" | reverse %}
+{% assign all_posts = site.posts | sort: "date" | reverse %}
 
-<div class="row">
-  <div class="col-12 mb-4">
-    <div class="card h-100">
-      <div class="card-body d-flex flex-column">
-        <h2 class="card-title mb-4">
-          <a href="{{ '/work/' | relative_url }}">Work</a>
-        </h2>
+{% if site.profile_photo %}
+  <figure class="photo">
+    <img src="{{ site.profile_photo | relative_url }}" alt="Photo of {{ site.social.name }}">
+  </figure>
+{% endif %}
 
-        <h3 class="h5">All posts</h3>
-        <ul class="mb-0">
-          {% for post in work_posts %}
-            <li>
-              <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
-              <br>
-              <small>{{ post.date | date: "%b %-d, %Y" }}</small>
-            </li>
-          {% endfor %}
-        </ul>
-      </div>
-    </div>
-  </div>
+<div class="prose intro">
+  <p>
+    I'm an engineer living in Accra. I like going down rabbit holes and exploring
+    topics I know nothing about. Lately, I'm mostly into AI, specifically how it
+    works and what the world looks like with it.
+  </p>
+  <p>
+    You can read my <a href="{{ '/work/' | relative_url }}">writing</a>, see what I'm building on
+    <a href="https://github.com/{{ site.github.username }}" target="_blank" rel="noopener">github</a>,
+    say hi on <a href="https://x.com/{{ site.twitter.username }}" target="_blank" rel="noopener">twitter</a>,
+    or see what I'm reading on <a href="{{ site.goodreads }}" target="_blank" rel="noopener">goodreads</a>.
+  </p>
+  <p class="note">
+    My older projects live on <a href="https://github.com/kwakubiney" target="_blank" rel="noopener">github.com/kwakubiney</a>.
+    I lost access to that account, so <a href="https://github.com/{{ site.github.username }}" target="_blank" rel="noopener">{{ site.github.username }}</a> is the one I use now.
+  </p>
 </div>
+
+<section class="block">
+  <h2 class="label">things i'm into</h2>
+  <ul class="interests">
+    <li><span class="k">music</span><span class="v">there's usually something playing</span></li>
+    <li><span class="k">finance</span><span class="v">markets, incentives, how money actually moves</span></li>
+    <li><span class="k">economics</span><span class="v">why things cost what they cost</span></li>
+    <li><span class="k">geopolitics</span><span class="v">who wants what, and why</span></li>
+    <li><span class="k">reading</span><span class="v"><a href="{{ site.goodreads }}" target="_blank" rel="noopener">my shelf on goodreads ↗</a></span></li>
+  </ul>
+</section>
+
+<section class="block">
+  <h2 class="label">writing</h2>
+  <ul class="posts">
+    {% for post in all_posts %}
+      <li>
+        <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
+        <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %Y" }}</time>
+      </li>
+    {% endfor %}
+  </ul>
+</section>

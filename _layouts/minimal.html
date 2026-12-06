@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="{{ site.lang | default: 'en' }}">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    {% seo %}
+    {% include favicons.html %}
+    <link rel="alternate" type="application/atom+xml" title="{{ site.title }}" href="{{ '/feed.xml' | relative_url }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">
+  </head>
+
+  <body>
+    <div class="page">
+      <nav class="menu" aria-label="Primary">
+        <a href="{{ '/about/' | relative_url }}">about</a>
+        <a href="{{ '/work/' | relative_url }}">writing</a>
+        <a href="https://github.com/{{ site.github.username }}" target="_blank" rel="noopener">github</a>
+        <a href="https://x.com/{{ site.twitter.username }}" target="_blank" rel="noopener">twitter</a>
+        <a href="{{ site.goodreads }}" target="_blank" rel="noopener">goodreads</a>
+      </nav>
+
+      <header class="top">
+        <a class="name" href="{{ '/' | relative_url }}">{{ site.social.name }}</a>
+        <p class="desc">
+          <span class="muted">is an</span> engineer <span class="muted">interested in</span>
+          music, finance, economics <span class="muted">and</span> geopolitics.
+        </p>
+      </header>
+
+      <main>
+        {{ content }}
+      </main>
+
+      <footer class="foot">
+        <span>© {{ 'now' | date: '%Y' }} {{ site.social.name }}</span>
+        <a href="{{ '/feed.xml' | relative_url }}">rss</a>
+      </footer>
+    </div>
+  </body>
+</html>
