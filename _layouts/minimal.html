@@ -16,6 +16,7 @@
   <body>
     <div class="page">
       <nav class="menu" aria-label="Primary">
+        {% unless page.url == '/' %}<a class="home" href="{{ '/' | relative_url }}">{{ site.social.name }}</a>{% endunless %}
         <a href="{{ '/about/' | relative_url }}">about</a>
         <a href="{{ '/work/' | relative_url }}">writing</a>
         <a href="https://github.com/{{ site.github.username }}" target="_blank" rel="noopener">github</a>
@@ -23,6 +24,7 @@
         <a href="{{ site.goodreads }}" target="_blank" rel="noopener">goodreads</a>
       </nav>
 
+      {% if page.url == '/' %}
       <header class="top">
         <a class="name" href="{{ '/' | relative_url }}">{{ site.social.name }}</a>
         <p class="desc">
@@ -30,6 +32,7 @@
           music, finance, economics <span class="muted">and</span> geopolitics.
         </p>
       </header>
+      {% endif %}
 
       <main>
         {{ content }}

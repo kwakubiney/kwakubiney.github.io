@@ -53,6 +53,7 @@ strong { color: var(--strong); font-weight: 600; }
 }
 .menu a { color: var(--muted); text-decoration: none; }
 .menu a:hover { color: var(--strong); }
+.menu .home { color: var(--strong); font-weight: 600; margin-right: auto; }
 
 .top { margin-bottom: 48px; }
 .name {
